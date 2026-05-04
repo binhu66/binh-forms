@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>中国餐饮企业出海加拿大团队信息汇总表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#059669;--pd:#047857;--pl:#d1fae5;--s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s400:#94a3b8;--s600:#475569;--s700:#334155;--s900:#0f172a}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--s50);color:var(--s900);min-height:100vh}
+.header{background:linear-gradient(135deg,#0f172a 0%,#064e3b 100%);padding:28px 24px 48px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(5,150,105,.25),transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(5,150,105,.15),transparent 60%)}
+.header-inner{position:relative;z-index:1}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
+.logo img{width:44px;height:44px;object-fit:contain;border-radius:10px}
+.logo-name{font-size:20px;font-weight:900;color:#fff}
+.badge{display:inline-block;background:rgba(5,150,105,.3);border:1px solid rgba(5,150,105,.5);color:#6ee7b7;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:999px;margin-bottom:14px}
+.header h1{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px}
+.header p{color:rgba(255,255,255,.6);font-size:13px}
+.lang-bar{position:absolute;top:20px;right:20px;display:flex;gap:6px;z-index:10}
+.lang-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.lang-btn.active{background:var(--p);border-color:var(--p);color:#fff}
+.container{max-width:760px;margin:-20px auto 60px;padding:0 16px}
+.card{background:#fff;border-radius:20px;border:1px solid var(--s200);box-shadow:0 4px 24px rgba(0,0,0,.06);margin-bottom:20px;overflow:hidden}
+.card-header{padding:18px 28px;border-bottom:1px solid var(--s100);display:flex;align-items:center;gap:12px}
+.card-icon{width:36px;height:36px;border-radius:10px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.card-title{font-size:15px;font-weight:700;color:var(--s900)}
+.card-sub{font-size:11px;color:var(--s400);margin-top:1px}
+.card-body{padding:22px 28px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+label.fl{font-size:12px;font-weight:600;color:var(--s700)}
+input,select,textarea{border:1.5px solid var(--s200);border-radius:10px;padding:10px 13px;font-size:14px;color:var(--s900);background:var(--s50);transition:all .2s;outline:none;width:100%;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(5,150,105,.1)}
+textarea{resize:vertical;min-height:76px}
+.photo-area{border:2px dashed var(--s200);border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:all .2s;background:var(--s50)}
+.photo-area:hover{border-color:var(--p);background:var(--pl)}
+.photo-area input{display:none}
+.ph-preview img{width:110px;height:110px;object-fit:cover;border-radius:14px;border:3px solid var(--pl)}
+.ph-remove{position:absolute;top:-8px;right:-8px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:13px;cursor:pointer;line-height:22px;text-align:center}
+.ph-placeholder .ph-icon{font-size:36px;margin-bottom:6px}
+.ph-placeholder p{font-size:13px;font-weight:600;color:var(--s600);margin-bottom:3px}
+.ph-placeholder small{font-size:11px;color:var(--s400)}
+.role-category{margin-bottom:20px}
+.role-cat-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--p);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--pl)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--s200);cursor:pointer;transition:all .15s;font-size:12px;font-weight:600;color:var(--s600);background:var(--s50);user-select:none}
+.chip:hover{border-color:var(--p);color:var(--pd)}
+.chip.on{border-color:var(--p);background:var(--pl);color:var(--pd)}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;flex-shrink:0}
+.chip.on .chip-dot{opacity:1}
+.dlist{display:flex;flex-direction:column;gap:14px}
+.ditem{background:var(--s50);border:1px solid var(--s200);border-radius:13px;padding:16px 18px;position:relative}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dnum{font-size:11px;font-weight:700;color:var(--s600);text-transform:uppercase;letter-spacing:.05em}
+.drm{background:none;border:none;cursor:pointer;color:#ef4444;font-size:17px;padding:2px 5px;border-radius:5px;line-height:1}
+.drm:hover{background:#fee2e2}
+.btn-add{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 16px;border:1.5px dashed var(--s200);border-radius:9px;background:none;cursor:pointer;font-size:12px;font-weight:600;color:var(--s400);transition:all .2s;font-family:inherit}
+.btn-add:hover{border-color:var(--p);color:var(--p);background:var(--pl)}
+.submit-area{text-align:center;padding:24px}
+.btn-sub{display:inline-flex;align-items:center;gap:10px;background:var(--p);color:#fff;border:none;border-radius:12px;padding:13px 38px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(5,150,105,.3);font-family:inherit}
+.btn-sub:hover{background:var(--pd);transform:translateY(-1px)}
+.btn-sub:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.hint{margin-top:10px;font-size:11px;color:var(--s400)}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.ov.show{display:flex}
+.mod{background:#fff;border-radius:22px;padding:44px 36px;text-align:center;max-width:420px;width:92%;box-shadow:0 24px 64px rgba(0,0,0,.15)}
+.mod-icon{font-size:52px;margin-bottom:14px}
+.mod h2{font-size:22px;font-weight:800;color:var(--s900);margin-bottom:8px}
+.mod p{color:var(--s600);font-size:13px;line-height:1.7;margin-bottom:22px}
+.btn-dl{display:inline-flex;align-items:center;gap:7px;background:var(--p);color:#fff;border:none;border-radius:10px;padding:11px 26px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px;font-family:inherit}
+.btn-cls{display:block;margin:0 auto;background:none;border:none;color:var(--s400);font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit}
+.ref-row{display:grid;grid-template-columns:100px 1fr auto;gap:10px;align-items:center;margin-bottom:8px}
+.ref-row input{margin:0}
+.ref-rm{background:none;border:none;cursor:pointer;color:#ef4444;font-size:16px;padding:4px 6px;border-radius:5px;line-height:1;flex-shrink:0}
+.ref-rm:hover{background:#fee2e2}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="header-inner">
+    <div class="logo">
+      <img src="logo.png" alt="" onerror="this.style.display='none'">
+      <span class="logo-name">Binh Global</span>
+    </div>
+    <div class="badge" id="hd-badge">出海团队 · Team Profile</div>
+    <h1 id="hd-title">团队成员信息采集</h1>
+    <p id="hd-sub">所有字段均为选填 · All fields optional</p>
+  </div>
+</div>
+
+<!-- 绿色横幅：有记录时显示在最顶部 -->
+<div id="draft-banner" style="display:none;background:#059669;padding:10px 24px;font-size:13px;font-weight:600;color:#fff;text-align:center">
+  🔑 <span id="draft-banner-txt"></span>
+</div>
+
+<div class="container">
+
+<!-- 恢复码 -->
+<div class="card" id="restore-card">
+  <div class="card-body" style="padding:16px 22px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:13px;font-weight:600;color:var(--s700);white-space:nowrap" id="restore-label">🔑 输入恢复码继续上次填写</span>
+      <input id="restore-input" type="text" placeholder="0000" maxlength="4"
+        style="width:80px;text-align:center;font-weight:700;letter-spacing:.2em;font-family:monospace;font-size:18px;flex-shrink:0"
+        oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)"/>
+      <button onclick="loadByCode()" id="restore-btn"
+        style="background:var(--p);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">
+        加载
+      </button>
+      <span id="restore-status" style="font-size:12px;color:var(--s400)"></span>
+    </div>
+    <p style="font-size:11px;color:var(--s400);margin-top:8px">忘记恢复码？请联系 <strong style="color:var(--s600)">Bin HU</strong></p>
+  </div>
+</div>
+
+<!-- 照片 -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-icon">📸</div>
+    <div><div class="card-title" id="c-photo-title">职业照片</div><div class="card-sub" id="c-photo-sub">上传清晰职业头像（JPG/PNG，选填）</div></div>
+  </div>
+  <div class="card-body" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <div class="photo-area" id="pa" style="width:190px;flex-shrink:0" onclick="document.getElementById('fi').click()">
+      <input type="file" id="fi" accept="image/*" onchange="handlePhoto(this)">
+      <div class="ph-placeholder" id="pph"><div class="ph-icon">🖼️</div><p id="ph-cta">点击上传</p><small>JPG · PNG · ≤5MB</small></div>
+      <div style="display:none" id="ppv">
+        <div style="position:relative;display:inline-block"><img id="pimg" src="" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:14px;border:3px solid var(--pl)"/><button class="ph-remove" onclick="rmPhoto(event)">✕</button></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:160px"><p style="font-size:13px;color:var(--s600);line-height:1.9" id="photo-tips">✅ 建议正式商务照<br>✅ 面部清晰，背景简洁<br>✅ 仅供内部使用</p></div>
+  </div>
+</div>
+
+<!-- 基本信息 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">👤</div><div><div class="card-title" id="c-basic">基本信息</div></div></div>
+  <div class="card-body">
+    <div class="g2" style="margin-bottom:14px">
+      <div class="field"><label class="fl" id="l-cn">姓名（中文）</label><input type="text" id="name_cn" placeholder="张三"/></div>
+      <div class="field"><label class="fl" id="l-en">英文名</label><input type="text" id="name_en" placeholder="Sam Zhang"/></div>
+      <div class="field"><label class="fl" id="l-email">邮箱</label><input type="email" id="email" placeholder="you@email.com"/></div>
+      <div class="field"><label class="fl" id="l-phone">电话 / WhatsApp</label><input type="tel" id="phone" placeholder="+1 647 ..."/></div>
+      <div class="field"><label class="fl" id="l-city">现居城市</label><input type="text" id="city" placeholder="多伦多 / Toronto"/></div>
+      <div class="field"><label class="fl" id="l-wechat">微信号</label><input type="text" id="wechat" placeholder="WeChat ID"/></div>
+    </div>
+    <div class="field"><label class="fl" id="l-bio">一句话介绍</label><textarea id="bio" placeholder="核心专长或背景简介..."></textarea></div>
+  </div>
+</div>
+
+<!-- 团队角色 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">🎯</div><div><div class="card-title" id="c-roles">团队角色（可多选）</div><div class="card-sub" id="c-roles-sub">请选择所有适用的角色</div></div></div>
+  <div class="card-body" id="roles-body"></div>
+</div>
+
+<!-- 教育 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">🎓</div><div><div class="card-title" id="c-edu">教育背景</div></div></div>
+  <div class="card-body">
+    <div class="g2">
+      <div class="field"><label class="fl" id="l-school">毕业院校</label><input type="text" id="school" placeholder="大学名称"/></div>
+      <div class="field"><label class="fl" id="l-major">专业</label><input type="text" id="major" placeholder="专业方向"/></div>
+      <div class="field"><label class="fl" id="l-degree">学位</label>
+        <select id="degree">
+          <option value="" id="deg-ph">请选择</option>
+          <option value="Bachelor" id="deg-1">本科 / Bachelor</option>
+          <option value="Master" id="deg-2">硕士 / Master</option>
+          <option value="PhD" id="deg-3">博士 / PhD</option>
+          <option value="MBA">MBA</option>
+          <option value="Other" id="deg-5">其他 / Other</option>
+        </select>
+      </div>
+      <div class="field"><label class="fl" id="l-year">毕业年份</label><input type="number" id="grad_year" placeholder="2020" min="1970" max="2035"/></div>
+    </div>
+  </div>
+</div>
+
+<!-- 职业经历 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">💼</div><div><div class="card-title" id="c-exp">职业经历</div></div></div>
+  <div class="card-body"><div class="dlist" id="exp-list"></div><button class="btn-add" onclick="addExp()" id="btn-addexp">＋ 添加工作经历</button></div>
+</div>
+
+<!-- 商业案例 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">🏆</div><div><div class="card-title" id="c-cases">商业成就 / 案例</div><div class="card-sub" id="c-cases-sub">主导或深度参与的项目案例</div></div></div>
+  <div class="card-body"><div class="dlist" id="case-list"></div><button class="btn-add" onclick="addCase()" id="btn-addcase">＋ 添加案例</button></div>
+</div>
+
+<!-- 项目参与记录 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">📋</div><div><div class="card-title" id="c-refs">项目参与记录</div><div class="card-sub" id="c-refs-sub">参与即可，无需担任主要成员</div></div></div>
+  <div class="card-body">
+    <div id="ref-list"></div>
+    <button class="btn-add" onclick="addRef()" id="btn-addref">＋ 添加项目</button>
+  </div>
+</div>
+
+<!-- 补充 -->
+<div class="card">
+  <div class="card-header"><div class="card-icon">✨</div><div><div class="card-title" id="c-extra">补充信息</div></div></div>
+  <div class="card-body">
+    <div class="g2" style="margin-bottom:14px">
+      <div class="field"><label class="fl" id="l-certs">证书 / 执照</label><input type="text" id="certs" placeholder="CPA, CFA, PMP ..."/></div>
+      <div class="field"><label class="fl" id="l-langs">语言能力</label><input type="text" id="languages" placeholder="普通话、英语、法语 ..."/></div>
+    </div>
+    <div class="field" style="margin-bottom:14px"><label class="fl" id="l-skills">特殊技能 / 资源</label><textarea id="skills" placeholder="例：拥有加拿大政府采购资质，有华人商会资源..."></textarea></div>
+    <div class="field"><label class="fl" id="l-linkedin">LinkedIn / 个人网站</label><input type="text" id="linkedin" placeholder="https://linkedin.com/in/..."/></div>
+  </div>
+</div>
+
+<div class="submit-area">
+  <button class="btn-sub" id="btn-sub" onclick="submitForm()">✓ <span id="btn-sub-txt">提交信息</span></button>
+  <p class="hint" id="hint-sub">信息将提交至后台数据库，同时生成备份文件</p>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="ov" id="modal">
+  <div class="mod">
+    <div class="mod-icon" id="mod-icon">🎉</div>
+    <h2 id="mod-title">提交成功！</h2>
+    <p id="mod-desc" style="margin-bottom:16px">你的档案已成功保存至数据库。</p>
+
+    <!-- 第一次提交：显示恢复码 -->
+    <div id="mod-code-box" style="display:none;background:#f0fdf4;border:2px solid #6ee7b7;border-radius:16px;padding:20px;margin-bottom:18px;text-align:center">
+      <p style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:12px">🔑 你的专属恢复码，请截图或记下来</p>
+      <div style="font-size:52px;font-weight:900;color:#047857;letter-spacing:.25em;font-family:monospace;margin-bottom:12px" id="mod-code-val"></div>
+      <button onclick="copyCode()" id="mod-copy-btn" style="background:var(--p);color:#fff;border:none;border-radius:10px;padding:8px 24px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;width:100%">📋 复制</button>
+      <p style="font-size:11px;color:#6b7280;margin-top:10px">下次打开 → 输入此码 → 继续编辑 &nbsp;·&nbsp; 忘记码请联系 <strong>Bin HU</strong></p>
+    </div>
+
+    <!-- 再次提交：提示已更新 -->
+    <div id="mod-update-box" style="display:none;background:#f0fdf4;border:1px solid #6ee7b7;border-radius:12px;padding:12px;margin-bottom:18px;font-size:13px;color:#065f46;text-align:center">
+      ✅ 记录已更新，你的恢复码不变
+    </div>
+
+    <button class="btn-cls" onclick="closeModal()" id="mod-close" style="display:block;margin:0 auto;background:none;border:1px solid var(--s200);border-radius:10px;padding:8px 32px;font-size:13px;color:var(--s600);cursor:pointer;font-family:inherit">关闭</button>
+  </div>
+</div>
+
+<script>
+// ─── SUPABASE CONFIG ──────────────────────────────────────────
+// Paste your anon key here (Settings > API Keys > Legacy > anon public)
+const SUPABASE_URL  = 'https://cqhpkcohkcwyrkwedsvn.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxaHBrY29oa2N3eXJrd2Vkc3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0NDk0NzMsImV4cCI6MjA5MTAyNTQ3M30.w7xushJMDd3x7v2ia_ravNCmsfNClLocCkCZhzUSNhY';
+
+// ─── ROLES DATA ───────────────────────────────────────────────
+const ROLE_CATS = {
+  zh:[
+    {icon:'💰',title:'投资 & 融资',roles:['投资顾问','PE/VC 私募股权','并购顾问','股权融资','债务融资','项目评估','尽职调查','投后管理','家族办公室','融资路演']},
+    {icon:'🏦',title:'专业服务',roles:['律师 / 法务','会计师 CPA','财务审计','税务规划','合规顾问','移民顾问','公证 / 认证','知识产权','劳工法','信托 / 资产规划']},
+    {icon:'🏪',title:'门店 & 零售',roles:['门店拓展选址','装修 / 室内设计','店面采购','收银系统','门店运营','零售管理','加盟管理','连锁扩张','客户服务','保安 / 保洁']},
+    {icon:'🍜',title:'餐饮 & 中央厨房',roles:['餐厅运营','中央厨房管理','菜品研发','食材采购','食品安全合规','堂食 & 外卖运营','厨师培训','餐饮品牌化','食材供应商对接','点餐系统']},
+    {icon:'🚢',title:'物流 & 供应链',roles:['国际海运','国内物流','空运货代','报关 / 清关','保税仓储','冷链运输','供应链优化','最后一公里配送','跨境电商物流','逆向物流']},
+    {icon:'🛒',title:'跨境电商 & 贸易',roles:['跨境电商运营','亚马逊 / TikTok Shop','独立站建设','外贸出口','进口贸易','海外仓管理','商品选品','定价策略','平台运营','贸易合规']},
+    {icon:'📣',title:'市场 & 广告',roles:['品牌营销','数字广告','社交媒体运营','KOL / 网红营销','SEO / SEM','内容创作','公关 / 媒体','活动策划','平面设计','视频制作']},
+    {icon:'⚙️',title:'运营 & 管理',roles:['总经理 / CEO','项目管理','人力资源 HR','行政管理','财务管理','风险管理','数据分析','质量控制','流程优化','ERP 系统']},
+    {icon:'🏛️',title:'政府 & 政策',roles:['政府关系','政策研究','招商引资','移民政策','出口补贴申请','行业协会','海关合规','商业签证','标准认证','ESG / 可持续发展']},
+    {icon:'💻',title:'技术 & 数字化',roles:['软件开发','IT 运维','AI / 大数据','电商系统','ERP / CRM','网络安全','小程序 / App','云计算','区块链','数字化转型']},
+    {icon:'🏗️',title:'工程 & 建设',roles:['工程承包','装修施工','设备采购','厂房建设','机械设备','质检 / 认证','建筑设计','项目监理','水电安装','消防安全']},
+    {icon:'🌐',title:'其他',roles:['翻译 / 口译','展会策划','教育培训','医疗健康','房地产','金融科技','能源 / 绿色','媒体 / 出版','体育娱乐','其他']},
+  ],
+  en:[
+    {icon:'💰',title:'Investment & Finance',roles:['Investment Advisor','PE/VC','M&A Advisor','Equity Financing','Debt Financing','Project Assessment','Due Diligence','Post-investment Mgmt','Family Office','Fundraising Roadshow']},
+    {icon:'🏦',title:'Professional Services',roles:['Lawyer / Legal','Accountant CPA','Financial Audit','Tax Planning','Compliance','Immigration Consultant','Notarization','IP / Patent','Labour Law','Trust / Wealth Planning']},
+    {icon:'🏪',title:'Retail & Store Ops',roles:['Site Selection','Interior Design','Store Procurement','POS System','Store Operations','Retail Management','Franchise Mgmt','Chain Expansion','Customer Service','Security / Cleaning']},
+    {icon:'🍜',title:'F&B & Central Kitchen',roles:['Restaurant Operations','Central Kitchen Mgmt','Menu R&D','Ingredient Sourcing','Food Safety Compliance','Dine-in & Delivery','Kitchen Training','F&B Branding','Supplier Relations','POS / Ordering System']},
+    {icon:'🚢',title:'Logistics & Supply Chain',roles:['International Shipping','Domestic Logistics','Air Freight','Customs Clearance','Bonded Warehouse','Cold Chain','Supply Chain Optimization','Last-Mile Delivery','Cross-border Logistics','Reverse Logistics']},
+    {icon:'🛒',title:'Cross-border E-commerce',roles:['E-commerce Operations','Amazon / TikTok Shop','DTC Website','Export Trade','Import Trade','Overseas Warehouse','Product Selection','Pricing Strategy','Platform Ops','Trade Compliance']},
+    {icon:'📣',title:'Marketing & Advertising',roles:['Brand Marketing','Digital Advertising','Social Media','KOL / Influencer','SEO / SEM','Content Creation','PR / Media','Event Planning','Graphic Design','Video Production']},
+    {icon:'⚙️',title:'Operations & Management',roles:['CEO / GM','Project Management','HR','Administration','Finance Management','Risk Management','Data Analytics','Quality Control','Process Optimization','ERP System']},
+    {icon:'🏛️',title:'Government & Policy',roles:['Government Relations','Policy Research','Investment Attraction','Immigration Policy','Export Subsidies','Industry Association','Customs Compliance','Business Visa','Certification','ESG / Sustainability']},
+    {icon:'💻',title:'Technology & Digital',roles:['Software Development','IT Operations','AI / Big Data','E-commerce Systems','ERP / CRM','Cybersecurity','Mini-app / App Dev','Cloud Computing','Blockchain','Digital Transformation']},
+    {icon:'🏗️',title:'Engineering & Construction',roles:['General Contracting','Renovation','Equipment Sourcing','Factory Construction','Machinery','Inspection / Certification','Architectural Design','Project Supervision','MEP Installation','Fire Safety']},
+    {icon:'🌐',title:'Others',roles:['Translation / Interpretation','Trade Show Planning','Education & Training','Healthcare','Real Estate','Fintech','Energy / Green','Media / Publishing','Sports & Entertainment','Other']},
+  ]
+};
+
+// ─── I18N ─────────────────────────────────────────────────────
+const T = {
+  zh:{
+    badge:'中国餐饮企业出海加拿大', title:'团队信息汇总表', sub:'所有字段均为选填，填写越完整越好',
+    photoTitle:'职业照片', photoSub:'上传清晰职业头像（JPG/PNG，选填）', photoCta:'点击上传',
+    photoTips:'✅ 建议正式商务照<br>✅ 面部清晰，背景简洁<br>✅ 仅供内部使用',
+    basic:'基本信息', lCn:'姓名（中文）', lEn:'英文名', lEmail:'邮箱', lPhone:'电话 / WhatsApp',
+    lCity:'现居城市', lWechat:'微信号', lBio:'一句话介绍',
+    phCn:'张三', phEmail:'请输入邮箱', phPhone:'+1 647 000 0000', phWechat:'请输入微信号',
+    phCity:'多伦多 / Toronto', phBio:'核心专长或背景简介...',
+    phSkills:'例：拥有加拿大政府采购资质，有华人商会资源...',
+    roles:'团队角色（可多选）', rolesSub:'请选择所有适用的角色',
+    edu:'教育背景', lSchool:'毕业院校', lMajor:'专业', lDegree:'学位',
+    degPh:'请选择', deg1:'本科 / Bachelor', deg2:'硕士 / Master', deg3:'博士 / PhD', deg5:'其他 / Other',
+    lYear:'毕业年份',
+    exp:'职业经历', addExp:'＋ 添加工作经历', expNum:'经历',
+    expCompany:'公司名称', expTitle:'职位', expPeriod:'在职时间', expLoc:'城市 / 国家', expDesc:'主要职责与成就',
+    phExpPeriod:'2020.03 – 2023.06',
+    cases:'商业成就 / 案例', casesSub:'主导或深度参与的项目案例',
+    addCase:'＋ 添加案例', caseNum:'案例',
+    caseTitle:'案例标题', caseIndustry:'行业', caseDesc:'案例详情（成果、数据）',
+    refs:'项目参与记录', refsSub:'参与即可，无需担任主要成员',
+    addRef:'＋ 添加项目', refYear:'参与年份', refName:'项目 / 公司名称',
+    extra:'补充信息', lCerts:'证书 / 执照', lLangs:'语言能力', lSkills:'特殊技能 / 资源', lLinkedin:'LinkedIn / 个人网站',
+    submit:'提交信息', submitHint:'信息将提交至后台数据库，同时生成备份文件',
+    submitting:'提交中...',
+    modTitle:'提交成功！', modDesc:'档案已保存至数据库。可下载 JSON 备份留存。',
+    modTitleOffline:'档案已生成', modDescOffline:'数据库未配置，档案已本地生成。请将文件发送给团队负责人。',
+    dlTxt:'下载备份（JSON）', close:'关闭',
+    errSize:'照片不能超过 5MB',
+  },
+  en:{
+    badge:'Chinese F&B Going Global · Canada', title:'Team Information Form', sub:'All fields optional — the more you fill, the better',
+    photoTitle:'Profile Photo', photoSub:'Upload a professional headshot (JPG/PNG, optional)', photoCta:'Click to Upload',
+    photoTips:'✅ Professional headshot preferred<br>✅ Clear face, clean background<br>✅ Internal use only',
+    basic:'Basic Information', lCn:'Chinese Name', lEn:'English Name', lEmail:'Email', lPhone:'Phone / WhatsApp',
+    lCity:'City of Residence', lWechat:'WeChat ID', lBio:'One-line Bio',
+    phCn:'Zhang San', phEmail:'you@email.com', phPhone:'+1 647 ...', phWechat:'WeChat ID',
+    phCity:'Toronto / Vancouver', phBio:'Core expertise or background...',
+    phSkills:'e.g. Canadian procurement qualification, chamber of commerce network...',
+    roles:'Team Roles (multi-select)', rolesSub:'Select all that apply',
+    edu:'Education', lSchool:'University / Institution', lMajor:'Field of Study', lDegree:'Degree',
+    degPh:'Select degree', deg1:'Bachelor', deg2:'Master', deg3:'PhD', deg5:'Other',
+    lYear:'Graduation Year',
+    exp:'Work Experience', addExp:'＋ Add Experience', expNum:'Experience',
+    expCompany:'Company / Organization', expTitle:'Title / Role', expPeriod:'Period', expLoc:'City / Country', expDesc:'Key responsibilities & achievements',
+    phExpPeriod:'2020.03 – 2023.06',
+    cases:'Business Cases / Achievements', casesSub:'Projects you led or deeply participated in',
+    addCase:'＋ Add Case', caseNum:'Case',
+    caseTitle:'Case Title', caseIndustry:'Industry', caseDesc:'Details (outcomes, metrics)',
+    refs:'Project References', refsSub:'Participation only — no need to be the lead',
+    addRef:'＋ Add Project', refYear:'Year', refName:'Project / Company Name',
+    extra:'Additional Info', lCerts:'Certifications / Licenses', lLangs:'Languages', lSkills:'Special Skills / Resources', lLinkedin:'LinkedIn / Personal Website',
+    submit:'Submit Profile', submitHint:'Info saved to database with a local backup file',
+    submitting:'Submitting...',
+    modTitle:'Submitted!', modDesc:'Your profile has been saved to the database. Download a JSON backup if needed.',
+    modTitleOffline:'Profile Ready', modDescOffline:'Database not configured. Download and send this file to the team lead.',
+    dlTxt:'Download Backup (JSON)', close:'Close',
+    errSize:'Photo must be under 5MB',
+  }
+};
+
+let lang='zh', photoB64='', expCount=0, caseCount=0, refCount=0, formData=null, currentDbId=null;
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(l==='zh'?'中文':'EN')));
+  applyTranslations();
+  renderRoles();
+}
+
+function applyTranslations(){
+  const t=T[lang];
+  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+  const setHTML=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=val};
+  const setPH=(id,val)=>{const el=document.getElementById(id);if(el)el.placeholder=val};
+  // Header
+  set('hd-badge',t.badge); set('hd-title',t.title); set('hd-sub',t.sub);
+  // Photo
+  set('c-photo-title',t.photoTitle); set('c-photo-sub',t.photoSub); set('ph-cta',t.photoCta);
+  setHTML('photo-tips',t.photoTips);
+  // Basic
+  set('c-basic',t.basic);
+  set('l-cn',t.lCn); set('l-en',t.lEn); set('l-email',t.lEmail); set('l-phone',t.lPhone);
+  set('l-city',t.lCity); set('l-wechat',t.lWechat); set('l-bio',t.lBio);
+  setPH('name_cn',t.phCn); setPH('name_en','Sam Zhang');
+  setPH('email',t.phEmail); setPH('phone',t.phPhone); setPH('wechat',t.phWechat);
+  setPH('city',t.phCity); setPH('bio',t.phBio); setPH('skills',t.phSkills);
+  // Roles
+  set('c-roles',t.roles); set('c-roles-sub',t.rolesSub);
+  // Education
+  set('c-edu',t.edu); set('l-school',t.lSchool); set('l-major',t.lMajor);
+  set('l-degree',t.lDegree); set('l-year',t.lYear);
+  set('deg-ph',t.degPh); set('deg-1',t.deg1); set('deg-2',t.deg2); set('deg-3',t.deg3); set('deg-5',t.deg5);
+  // Experience
+  set('c-exp',t.exp); set('btn-addexp',t.addExp);
+  // Cases
+  set('c-cases',t.cases); set('c-cases-sub',t.casesSub); set('btn-addcase',t.addCase);
+  // Refs
+  set('c-refs',t.refs); set('c-refs-sub',t.refsSub); set('btn-addref',t.addRef);
+  // Extra
+  set('c-extra',t.extra); set('l-certs',t.lCerts); set('l-langs',t.lLangs);
+  set('l-skills',t.lSkills); set('l-linkedin',t.lLinkedin);
+  // Submit
+  set('btn-sub-txt',t.submit); set('hint-sub',t.submitHint);
+  // Modal
+  set('dl-txt',t.dlTxt); set('mod-close',t.close);
+}
+
+function renderRoles(){
+  const cats=ROLE_CATS[lang];
+  const body=document.getElementById('roles-body');
+  const selected=new Set(Array.from(document.querySelectorAll('.chip.on')).map(c=>c.dataset.value));
+  body.innerHTML=cats.map(cat=>`
+    <div class="role-category">
+      <div class="role-cat-title">${cat.icon} ${cat.title}</div>
+      <div class="chips">${cat.roles.map(r=>`<span class="chip${selected.has(r)?' on':''}" data-value="${r}" onclick="toggleChip(this)"><span class="chip-dot"></span>${r}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+function toggleChip(el){el.classList.toggle('on')}
+
+// Photo
+function handlePhoto(input){
+  const file=input.files[0]; if(!file) return;
+  if(file.size>5*1024*1024){alert(T[lang].errSize); return}
+  const r=new FileReader();
+  r.onload=e=>{
+    photoB64=e.target.result;
+    document.getElementById('pimg').src=photoB64;
+    document.getElementById('pph').style.display='none';
+    document.getElementById('ppv').style.display='block';
+  };
+  r.readAsDataURL(file);
+}
+function rmPhoto(e){
+  e.stopPropagation(); photoB64='';
+  document.getElementById('pimg').src='';
+  document.getElementById('pph').style.display='';
+  document.getElementById('ppv').style.display='none';
+  document.getElementById('fi').value='';
+}
+
+// Dynamic — Experience
+function addExp(){
+  expCount++;
+  const t=T[lang];
+  const div=document.createElement('div');
+  div.className='ditem'; div.id=`exp-${expCount}`;
+  div.innerHTML=`<div class="dhead"><span class="dnum">${t.expNum} #${expCount}</span><button class="drm" onclick="rm('exp-${expCount}')">✕</button></div>
+  <div class="g2" style="margin-bottom:10px">
+    <div class="field"><label class="fl">${t.expCompany}</label><input type="text" name="exp_company"/></div>
+    <div class="field"><label class="fl">${t.expTitle}</label><input type="text" name="exp_title"/></div>
+    <div class="field"><label class="fl">${t.expPeriod}</label><input type="text" name="exp_period" placeholder="${t.phExpPeriod}"/></div>
+    <div class="field"><label class="fl">${t.expLoc}</label><input type="text" name="exp_location"/></div>
+  </div>
+  <div class="field"><label class="fl">${t.expDesc}</label><textarea name="exp_desc"></textarea></div>`;
+  document.getElementById('exp-list').appendChild(div);
+}
+
+// Dynamic — Cases
+function addCase(){
+  caseCount++;
+  const t=T[lang];
+  const div=document.createElement('div');
+  div.className='ditem'; div.id=`case-${caseCount}`;
+  div.innerHTML=`<div class="dhead"><span class="dnum">${t.caseNum} #${caseCount}</span><button class="drm" onclick="rm('case-${caseCount}')">✕</button></div>
+  <div class="g2" style="margin-bottom:10px">
+    <div class="field"><label class="fl">${t.caseTitle}</label><input type="text" name="case_title"/></div>
+    <div class="field"><label class="fl">${t.caseIndustry}</label><input type="text" name="case_industry"/></div>
+  </div>
+  <div class="field"><label class="fl">${t.caseDesc}</label><textarea name="case_desc"></textarea></div>`;
+  document.getElementById('case-list').appendChild(div);
+}
+
+// Dynamic — Project References (year + name)
+function addRef(){
+  refCount++;
+  const t=T[lang];
+  const div=document.createElement('div');
+  div.id=`ref-${refCount}`;
+  div.innerHTML=`<div class="ref-row">
+    <input type="number" name="ref_year" placeholder="${t.refYear === '参与年份' ? '2023' : 'Year'}" min="1990" max="2035" style="text-align:center"/>
+    <input type="text" name="ref_name" placeholder="${t.refName}"/>
+    <button class="ref-rm" onclick="rm('ref-${refCount}')">✕</button>
+  </div>`;
+  document.getElementById('ref-list').appendChild(div);
+}
+
+function rm(id){const el=document.getElementById(id);if(el)el.remove()}
+
+function getDyn(listId, fields){
+  const items=[];
+  document.querySelectorAll(`#${listId} .ditem`).forEach(item=>{
+    const obj={};
+    fields.forEach(f=>{const el=item.querySelector(`[name="${f}"]`);if(el)obj[f.replace(/^(exp_|case_)/,'')]=el.value.trim()});
+    if(Object.values(obj).some(v=>v)) items.push(obj);
+  });
+  return items;
+}
+function getRefs(){
+  const refs=[];
+  document.querySelectorAll('#ref-list > div').forEach(row=>{
+    const yr=(row.querySelector('[name="ref_year"]')?.value||'').trim();
+    const nm=(row.querySelector('[name="ref_name"]')?.value||'').trim();
+    if(yr||nm) refs.push({year:yr, name:nm});
+  });
+  return refs;
+}
+function v(id){return(document.getElementById(id)?.value||'').trim()}
+
+async function submitForm(){
+  const t=T[lang];
+  const btn=document.getElementById('btn-sub');
+  btn.disabled=true;
+  document.getElementById('btn-sub-txt').textContent=t.submitting;
+
+  const selectedRoles=Array.from(document.querySelectorAll('.chip.on')).map(c=>c.dataset.value);
+  formData={
+    meta:{submitted_at:new Date().toISOString(),lang,version:'2.1'},
+    photo:photoB64||null,
+    basic:{name_cn:v('name_cn'),name_en:v('name_en'),email:v('email'),phone:v('phone'),city:v('city'),wechat:v('wechat'),bio:v('bio')},
+    roles:selectedRoles,
+    education:{school:v('school'),major:v('major'),degree:v('degree'),grad_year:v('grad_year')},
+    experience:getDyn('exp-list',['exp_company','exp_title','exp_period','exp_location','exp_desc']),
+    cases:getDyn('case-list',['case_title','case_industry','case_desc']),
+    project_refs:getRefs(),
+    extra:{certs:v('certs'),languages:v('languages'),skills:v('skills'),linkedin:v('linkedin')}
+  };
+
+  let savedToDB=false;
+  // Try Supabase if configured
+  if(SUPABASE_URL && SUPABASE_ANON){
+    try{
+      const payload={
+        lang:formData.meta.lang,
+        name_cn:formData.basic.name_cn, name_en:formData.basic.name_en,
+        email:formData.basic.email, phone:formData.basic.phone,
+        city:formData.basic.city, wechat:formData.basic.wechat, bio:formData.basic.bio,
+        roles:formData.roles,
+        school:formData.education.school, major:formData.education.major,
+        degree:formData.education.degree, grad_year:formData.education.grad_year,
+        experience:formData.experience, cases:formData.cases,
+        project_refs:formData.project_refs,
+        certs:formData.extra.certs, languages:formData.extra.languages,
+        skills:formData.extra.skills, linkedin:formData.extra.linkedin,
+        photo:formData.photo
+      };
+
+      if(currentDbId){
+        // UPDATE existing record
+        const res=await fetch(`${SUPABASE_URL}/rest/v1/team_members?id=eq.${currentDbId}`,{
+          method:'PATCH',
+          headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON,'Authorization':`Bearer ${SUPABASE_ANON}`,'Prefer':'return=minimal'},
+          body:JSON.stringify(payload)
+        });
+        if(res.ok) savedToDB=true;
+      } else {
+        // INSERT new record — 用 return=minimal + Location 头获取 ID
+        const res=await fetch(`${SUPABASE_URL}/rest/v1/team_members`,{
+          method:'POST',
+          headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON,'Authorization':`Bearer ${SUPABASE_ANON}`,'Prefer':'return=minimal'},
+          body:JSON.stringify(payload)
+        });
+        if(res.ok||res.status===201){
+          savedToDB=true;
+          // Supabase 在 Location 头返回 "/team_members?id=eq.42"
+          const loc=res.headers.get('Location')||'';
+          const m=loc.match(/id=eq\.(\d+)/);
+          if(m){
+            currentDbId=parseInt(m[1],10);
+          } else {
+            // fallback：查最新一条自己提交的（按 created_at 倒序取第一）
+            try{
+              const qr=await fetch(`${SUPABASE_URL}/rest/v1/team_members?select=id&order=id.desc&limit=1`,{
+                headers:{'apikey':SUPABASE_ANON,'Authorization':`Bearer ${SUPABASE_ANON}`}
+              });
+              const rows=await qr.json();
+              if(rows&&rows[0]) currentDbId=rows[0].id;
+            }catch(e){}
+          }
+          if(currentDbId){
+            const code=String(currentDbId).padStart(4,'0');
+            document.getElementById('mod-code-val').textContent=code;
+            document.getElementById('mod-code-box').style.display='block';
+            try{ localStorage.setItem('binh_record', JSON.stringify({dbId:currentDbId, code})); }catch(e){}
+          }
+        }
+      }
+    }catch(err){console.warn('Supabase error:',err)}
+  }
+
+  // Clear draft on success
+  if(savedToDB) clearDraft();
+
+  // 重置弹窗状态
+  document.getElementById('mod-code-box').style.display='none';
+  document.getElementById('mod-update-box').style.display='none';
+
+  if(savedToDB){
+    document.getElementById('mod-icon').textContent='🎉';
+    document.getElementById('mod-title').textContent='提交成功！';
+    document.getElementById('mod-desc').textContent='档案已保存至数据库。';
+    // 每次提交成功都显示恢复码
+    if(currentDbId){
+      const code=String(currentDbId).padStart(4,'0');
+      document.getElementById('mod-code-val').textContent=code;
+      document.getElementById('mod-code-box').style.display='block';
+    }
+  }else{
+    document.getElementById('mod-icon').textContent='⚠️';
+    document.getElementById('mod-title').textContent='提交失败';
+    document.getElementById('mod-desc').textContent='数据库连接出错，请重试或联系负责人。';
+  }
+  document.getElementById('modal').classList.add('show');
+  btn.disabled=false;
+  document.getElementById('btn-sub-txt').textContent=t.submit;
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+
+// ─── DRAFT (localStorage) ─────────────────────────────────────────────────────
+const DRAFT_KEY = 'binh_team_draft_v1';
+let saveTimer = null;
+
+function saveDraft(){
+  const draft = {
+    lang,
+    photo: photoB64 || null,
+    basic: {
+      name_cn:v('name_cn'), name_en:v('name_en'), email:v('email'), phone:v('phone'),
+      city:v('city'), wechat:v('wechat'), bio:v('bio')
+    },
+    roles: Array.from(document.querySelectorAll('.chip.on')).map(c=>c.dataset.value),
+    education: {
+      school:v('school'), major:v('major'),
+      degree: document.getElementById('degree')?.value||'',
+      grad_year:v('grad_year')
+    },
+    experience: getDyn('exp-list',['exp_company','exp_title','exp_period','exp_location','exp_desc']),
+    cases: getDyn('case-list',['case_title','case_industry','case_desc']),
+    project_refs: getRefs(),
+    extra: { certs:v('certs'), languages:v('languages'), skills:v('skills'), linkedin:v('linkedin') }
+  };
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); }catch(e){}
+}
+
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveDraft, 800);
+}
+
+function restoreDraft(){
+  let draft;
+  try{ draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); }catch(e){}
+  if(!draft) return;
+
+  // Language
+  if(draft.lang && draft.lang !== lang){
+    lang = draft.lang;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    applyTranslations();
+    renderRoles();
+  }
+
+  // Photo
+  if(draft.photo){
+    photoB64 = draft.photo;
+    document.getElementById('pimg').src = photoB64;
+    document.getElementById('pph').style.display = 'none';
+    document.getElementById('ppv').style.display = 'block';
+  }
+
+  // Basic
+  const setVal=(id,val)=>{const el=document.getElementById(id);if(el&&val)el.value=val;};
+  if(draft.basic){
+    setVal('name_cn',draft.basic.name_cn); setVal('name_en',draft.basic.name_en);
+    setVal('email',draft.basic.email); setVal('phone',draft.basic.phone);
+    setVal('city',draft.basic.city); setVal('wechat',draft.basic.wechat);
+    setVal('bio',draft.basic.bio);
+  }
+
+  // Roles
+  if(draft.roles && draft.roles.length){
+    const rs = new Set(draft.roles);
+    document.querySelectorAll('.chip').forEach(c=>{ if(rs.has(c.dataset.value)) c.classList.add('on'); });
+  }
+
+  // Education
+  if(draft.education){
+    setVal('school',draft.education.school); setVal('major',draft.education.major);
+    setVal('grad_year',draft.education.grad_year);
+    const deg=document.getElementById('degree');
+    if(deg && draft.education.degree) deg.value=draft.education.degree;
+  }
+
+  // Experience
+  if(draft.experience && draft.experience.length){
+    document.getElementById('exp-list').innerHTML=''; expCount=0;
+    draft.experience.forEach(exp=>{
+      addExp();
+      const item=document.getElementById(`exp-${expCount}`); if(!item) return;
+      const sf=(nm,val)=>{const el=item.querySelector(`[name="${nm}"]`);if(el&&val)el.value=val;};
+      sf('exp_company',exp.company); sf('exp_title',exp.title);
+      sf('exp_period',exp.period); sf('exp_location',exp.location); sf('exp_desc',exp.desc);
+    });
+  }
+
+  // Cases
+  if(draft.cases && draft.cases.length){
+    document.getElementById('case-list').innerHTML=''; caseCount=0;
+    draft.cases.forEach(c=>{
+      addCase();
+      const item=document.getElementById(`case-${caseCount}`); if(!item) return;
+      const sf=(nm,val)=>{const el=item.querySelector(`[name="${nm}"]`);if(el&&val)el.value=val;};
+      sf('case_title',c.title); sf('case_industry',c.industry); sf('case_desc',c.desc);
+    });
+  }
+
+  // Project refs
+  if(draft.project_refs && draft.project_refs.length){
+    document.getElementById('ref-list').innerHTML=''; refCount=0;
+    draft.project_refs.forEach(r=>{
+      addRef();
+      const row=document.getElementById(`ref-${refCount}`); if(!row) return;
+      const yr=row.querySelector('[name="ref_year"]'); if(yr&&r.year) yr.value=r.year;
+      const nm=row.querySelector('[name="ref_name"]'); if(nm&&r.name) nm.value=r.name;
+    });
+  }
+
+  // Extra
+  if(draft.extra){
+    setVal('certs',draft.extra.certs); setVal('languages',draft.extra.languages);
+    setVal('skills',draft.extra.skills); setVal('linkedin',draft.extra.linkedin);
+  }
+
+  // 草稿静默恢复，不显示横幅（横幅只在成功加载数据库记录时显示）
+}
+
+function clearDraft(){
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  const b=document.getElementById('draft-banner'); if(b) b.style.display='none';
+}
+
+// ─── 恢复码 ───────────────────────────────────────────────────────────────────
+async function loadByCode(autoDbId){
+  const status=document.getElementById('restore-status');
+  let num=autoDbId||null;
+  if(!num){
+    const raw=document.getElementById('restore-input').value.trim();
+    if(!raw){ status.textContent='请输入4位恢复码'; return; }
+    num=parseInt(raw, 10);
+    if(!num||isNaN(num)){ status.textContent='请输入4位数字'; return; }
+  }
+  if(!SUPABASE_URL||!SUPABASE_ANON){ status.textContent='数据库未配置'; return; }
+  if(!autoDbId) status.textContent='加载中…';
+  try{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/team_members?id=eq.${num}&select=*`,{
+      headers:{'apikey':SUPABASE_ANON,'Authorization':`Bearer ${SUPABASE_ANON}`}
+    });
+    const rows=await res.json();
+    if(!rows||!rows.length){
+      if(!autoDbId) status.textContent='找不到记录，请检查恢复码';
+      return;
+    }
+    const row=rows[0];
+    populateFromRow(row);
+    currentDbId=row.id;
+    // 保存到本浏览器，以后自动加载
+    const code=String(currentDbId).padStart(4,'0');
+    try{ localStorage.setItem('binh_record', JSON.stringify({dbId:currentDbId, code})); }catch(e){}
+    // 加载成功后隐藏输入卡片
+    document.getElementById('restore-card').style.display='none';
+    if(!autoDbId){
+      document.getElementById('restore-input').value='';
+    }
+  }catch(e){ if(!autoDbId) status.textContent='加载失败，请重试'; console.warn(e); }
+}
+
+function populateFromRow(row){
+  // Reuse restoreDraft logic by constructing a draft object from DB row
+  const draft={
+    lang: row.lang||lang,
+    photo: row.photo||null,
+    basic:{ name_cn:row.name_cn||'', name_en:row.name_en||'', email:row.email||'',
+            phone:row.phone||'', city:row.city||'', wechat:row.wechat||'', bio:row.bio||'' },
+    roles: row.roles||[],
+    education:{ school:row.school||'', major:row.major||'', degree:row.degree||'', grad_year:row.grad_year||'' },
+    experience: (row.experience||[]).map(e=>({company:e.company,title:e.title,period:e.period,location:e.location,desc:e.desc})),
+    cases: (row.cases||[]).map(c=>({title:c.title,industry:c.industry,desc:c.desc})),
+    project_refs: row.project_refs||[],
+    extra:{ certs:row.certs||'', languages:row.languages||'', skills:row.skills||'', linkedin:row.linkedin||'' }
+  };
+  // Temporarily store and restore
+  try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); }catch(e){}
+  // Reset dynamic lists first
+  document.getElementById('exp-list').innerHTML=''; expCount=0;
+  document.getElementById('case-list').innerHTML=''; caseCount=0;
+  document.getElementById('ref-list').innerHTML=''; refCount=0;
+  addExp(); addCase(); addRef(); // defaults
+  restoreDraft();
+  // 顶部横幅显示恢复码 + 编辑提示
+  const code=String(row.id).padStart(4,'0');
+  const bt=document.getElementById('draft-banner-txt');
+  if(bt) bt.textContent=`你的恢复码：${code}  ·  修改后点提交将更新记录`;
+  const b=document.getElementById('draft-banner'); if(b) b.style.display='block';
+}
+
+function copyCode(){
+  const code=document.getElementById('mod-code-val').textContent;
+  navigator.clipboard?.writeText(code).then(()=>{
+    const btn=document.getElementById('mod-copy-btn');
+    btn.textContent='已复制✓'; setTimeout(()=>btn.textContent='复制',2000);
+  });
+}
+
+function bindAutoSave(){
+  document.querySelectorAll('input,select,textarea').forEach(el=>{
+    el.addEventListener('input', scheduleSave);
+    el.addEventListener('change', scheduleSave);
+  });
+  // observe chips and dynamic lists for changes
+  new MutationObserver(scheduleSave).observe(document.getElementById('roles-body'),{childList:true,subtree:true,attributes:true});
+  new MutationObserver(scheduleSave).observe(document.getElementById('exp-list'),{childList:true,subtree:true});
+  new MutationObserver(scheduleSave).observe(document.getElementById('case-list'),{childList:true,subtree:true});
+  new MutationObserver(scheduleSave).observe(document.getElementById('ref-list'),{childList:true,subtree:true});
+}
+
+// Init
+renderRoles();
+applyTranslations();
+addExp();
+addCase();
+addRef();
+
+// 优先从数据库加载（有记录码）；否则从草稿恢复
+(async()=>{
+  let savedRecord=null;
+  try{ savedRecord=JSON.parse(localStorage.getItem('binh_record')); }catch(e){}
+  if(savedRecord && savedRecord.dbId && SUPABASE_URL && SUPABASE_ANON){
+    await loadByCode(savedRecord.dbId);  // 静默自动加载
+  } else {
+    restoreDraft();  // 未提交过的草稿恢复
+  }
+  bindAutoSave();
+})();
+</script>
+</body>
+</html>
